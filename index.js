@@ -202,7 +202,7 @@ client.on('interactionCreate', async interaction => {
     if (interaction.isChatInputCommand()) {
        const STAFF_ROLE = "1515606449332424749";
         const allowedRoleId = "1515606449332424749";
-        const cooldownTime = 3 * 60 * 1000;
+       const cooldownTime = 5 * 1000; 
         const logChannelId = "1528652282252496926";
 if (interaction.commandName === 'giveaway') {
 
