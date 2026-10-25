@@ -214,7 +214,7 @@ if (interaction.commandName === 'giveaway') {
     ) {
         return interaction.reply({
             content: "Only staff or the server owner can start giveaways.",
-            ephemeral: true
+            flags: 64
         });
     }
 
@@ -226,7 +226,7 @@ if (interaction.commandName === 'giveaway') {
     if (!durationMs || durationMs <= 0) {
         return interaction.reply({
             content: "I couldn't understand that length. Try things like `1d 5h`, `30m`, `2h`.",
-            ephemeral: true
+            flags: 64
         });
     }
 
@@ -265,7 +265,7 @@ if (interaction.commandName === 'giveaway') {
 
     return interaction.reply({
         content: `🎉 Giveaway started in ${targetChannel} for **${lengthStr}**!`,
-        ephemeral: true
+        flags: 64
     });
 }
 
@@ -280,7 +280,7 @@ if (interaction.commandName === 'giveaway') {
 
                 return interaction.reply({
                     content: "You don't have permission to use this command.",
-                    ephemeral: true
+                    flags: 64
                 });
             }
 
@@ -295,7 +295,7 @@ if (interaction.commandName === 'giveaway') {
 
                 return interaction.reply({
                     content: `Slowmode active. You can use this command again in **${remaining} seconds**.`,
-                    ephemeral: true
+                    flags: 64
                 });
             }
 
@@ -331,7 +331,7 @@ if (interaction.commandName === 'giveaway') {
 
                 return interaction.reply({
                     content: "You don't have permission to use this command.",
-                    ephemeral: true
+                    flags: 64 
                 });
             }
 
@@ -347,7 +347,7 @@ if (interaction.commandName === 'giveaway') {
 
                 return interaction.reply({
                     content: `Slowmode active. You can use this command again in **${remaining} seconds**.`,
-                    ephemeral: true
+                    flags: 64 
                 });
             }
 
@@ -387,14 +387,14 @@ if (interaction.isButton()) {
         if (!client.giveaway.active) {
             return interaction.reply({
                 content: "There is no active giveaway right now.",
-                ephemeral: true
+                flags: 64 
             });
         }
 
         if (client.giveaway.entries[userId]) {
             return interaction.reply({
                 content: "You already entered this giveaway.",
-                ephemeral: true
+                flags: 64 
             });
         }
 
@@ -417,7 +417,7 @@ if (interaction.isButton()) {
 
         return interaction.reply({
             content: "You joined the giveaway! 🎁",
-            ephemeral: true
+            flags: 64 
         });
     }
 
@@ -431,21 +431,21 @@ if (interaction.isButton()) {
         ) {
             return interaction.reply({
                 content: "Only staff or the server owner can re-roll the giveaway.",
-                ephemeral: true
+                flags: 64 
             });
         }
 
         if (client.giveaway.active === true) {
             return interaction.reply({
                 content: "You can only re-roll **after** the giveaway has ended.",
-                ephemeral: true
+                flags: 64 
             });
         }
 
         if (!client.giveaway.entries || Object.keys(client.giveaway.entries).length === 0) {
             return interaction.reply({
                 content: "No entries exist to re-roll.",
-                ephemeral: true
+                flags: 64 
             });
         }
 
@@ -478,7 +478,7 @@ if (interaction.isButton()) {
     if (claimedSet.has(userId)) {
         return interaction.reply({
             content: `You already claimed a role for this raid, <@${userId}>.`,
-            ephemeral: true
+            flags: 64 
         });
     }
 
@@ -495,7 +495,7 @@ if (interaction.isButton()) {
         if (data.called) {
             return interaction.reply({
                 content: `Someone has already claimed **I Called** for this raid.\nCaller: <@${data.callerName}>`,
-                ephemeral: true
+                flags: 64 
             });
         }
 
@@ -517,7 +517,7 @@ if (interaction.isButton()) {
 
     return interaction.reply({
         content: `You claimed **${label}** and earned **${amount} points**, <@${userId}>!\nYour new balance: **${getPoints(userId)}**`,
-        ephemeral: true
+        flags: 64 
     });
 }
 
